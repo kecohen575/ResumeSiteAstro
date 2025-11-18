@@ -1,11 +1,113 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Experience from '../components/Experience.astro';
+import Education from '../components/Education.astro';
+import Skills from '../components/Skills.astro';
+import Contact from '../components/Contact.astro';
+import Disclaimer from '../components/Disclaimer.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Sample resume data - replace with your own information
+const personalInfo = {
+	name: "Kevin Cohen",
+	title: "Full Stack Developer",
+	email: "kevin@cohen26.com",
+	phone: "(555) 123-4567",
+	location: "Los Angeles, CA",
+	website: "https://example.com"
+};
+
+const jobs = [
+	{
+		title: "Senior Software Engineer",
+		company: "Tech Company Inc.",
+		location: "San Francisco, CA",
+		startDate: "Jan 2022",
+		endDate: "Present",
+		responsibilities: [
+			"Led development of microservices architecture serving 1M+ users",
+			"Mentored junior developers and conducted code reviews",
+			"Improved application performance by 40% through optimization",
+			"Collaborated with cross-functional teams to deliver features on time"
+		]
+	},
+	{
+		title: "Software Developer",
+		company: "Startup Solutions LLC",
+		location: "Remote",
+		startDate: "Jun 2020",
+		endDate: "Dec 2021",
+		responsibilities: [
+			"Built responsive web applications using React and Node.js",
+			"Implemented RESTful APIs and integrated third-party services",
+			"Participated in agile development process and daily standups",
+			"Wrote unit and integration tests to ensure code quality"
+		]
+	},
+	{
+		title: "Junior Developer",
+		company: "Digital Agency Co.",
+		location: "New York, NY",
+		startDate: "Aug 2018",
+		endDate: "May 2020",
+		responsibilities: [
+			"Developed and maintained client websites using HTML, CSS, and JavaScript",
+			"Worked with designers to implement pixel-perfect UI components",
+			"Fixed bugs and implemented new features based on client feedback",
+			"Learned best practices for version control using Git"
+		]
+	}
+];
+
+const degrees = [
+	{
+		degree: "Bachelor of Science in Computer Science",
+		school: "University of California",
+		location: "Berkeley, CA",
+		graduationDate: "May 2018",
+		gpa: "3.7/4.0",
+		honors: [
+			"Dean's List (4 semesters)",
+			"Computer Science Department Award"
+		]
+	}
+];
+
+const skillCategories = [
+	{
+		category: "Programming Languages",
+		skills: ["JavaScript", "TypeScript", "Python", "Java", "HTML/CSS"]
+	},
+	{
+		category: "Frameworks & Libraries",
+		skills: ["React", "Node.js", "Express", "Astro", "Next.js", "Vue.js"]
+	},
+	{
+		category: "Tools & Technologies",
+		skills: ["Git", "Docker", "AWS", "MongoDB", "PostgreSQL", "REST APIs"]
+	},
+	{
+		category: "Soft Skills",
+		skills: ["Team Collaboration", "Problem Solving", "Communication", "Agile/Scrum"]
+	}
+];
+
+const contactInfo = {
+	email: "kevin@cohen26.com",
+	phone: "(555) 123-4567",
+	linkedin: "https://linkedin.com/in/example",
+	github: "https://github.com/example",
+	portfolio: "https://example.com"
+};
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Kevin Cohen - Resume">
+	<main>
+		<Header {...personalInfo} />
+		<Experience jobs={jobs} />
+		<Education degrees={degrees} />
+		<Skills skillCategories={skillCategories} />
+		<Contact {...contactInfo} />
+		<Disclaimer />
+	</main>
 </Layout>

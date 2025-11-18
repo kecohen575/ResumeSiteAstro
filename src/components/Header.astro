@@ -1,0 +1,55 @@
+---
+interface Props {
+	name: string;
+	title: string;
+	email?: string;
+	phone?: string;
+	location?: string;
+	website?: string;
+}
+
+const { name, title, email, phone, location, website } = Astro.props;
+---
+
+<header>
+	<h1>{name}</h1>
+	<p>{title}</p>
+	<address>
+		{email && <span><a href={`mailto:${email}`}>{email}</a></span>}
+		{phone && <span>{phone}</span>}
+		{location && <span>{location}</span>}
+		{website && <span><a href={website} target="_blank" rel="noopener noreferrer">{website}</a></span>}
+	</address>
+</header>
+
+<style>
+	header {
+		text-align: center;
+		margin-bottom: 2rem;
+		padding-bottom: 1.5rem;
+		border-bottom: 3px solid #3498db;
+	}
+
+	header p {
+		font-size: 1.3rem;
+		color: #7f8c8d;
+		margin-bottom: 1rem;
+	}
+
+	address {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 1rem;
+		font-size: 0.95rem;
+		font-style: normal;
+		color: #555;
+	}
+
+	address span:not(:last-child)::after {
+		content: '|';
+		margin-left: 1rem;
+		color: #bdc3c7;
+	}
+</style>
+

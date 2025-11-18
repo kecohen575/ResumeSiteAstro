@@ -1,0 +1,74 @@
+---
+interface Props {
+	email: string;
+	phone?: string;
+	linkedin?: string;
+	github?: string;
+	portfolio?: string;
+}
+
+const { email, phone, linkedin, github, portfolio } = Astro.props;
+---
+
+<section>
+	<h2>Contact</h2>
+	<address>
+		<p>
+			<strong>Email:</strong>
+			<a href={`mailto:${email}`}>{email}</a>
+		</p>
+		{phone && (
+			<p>
+				<strong>Phone:</strong>
+				<span>{phone}</span>
+			</p>
+		)}
+		{linkedin && (
+			<p>
+				<strong>LinkedIn:</strong>
+				<a href={linkedin} target="_blank" rel="noopener noreferrer">{linkedin}</a>
+			</p>
+		)}
+		{github && (
+			<p>
+				<strong>GitHub:</strong>
+				<a href={github} target="_blank" rel="noopener noreferrer">{github}</a>
+			</p>
+		)}
+		{portfolio && (
+			<p>
+				<strong>Portfolio:</strong>
+				<a href={portfolio} target="_blank" rel="noopener noreferrer">{portfolio}</a>
+			</p>
+		)}
+	</address>
+</section>
+
+<style>
+	section {
+		margin-bottom: 2rem;
+	}
+
+	address {
+		display: grid;
+		gap: 0.75rem;
+		font-style: normal;
+	}
+
+	p {
+		display: flex;
+		gap: 0.5rem;
+		align-items: baseline;
+		margin-bottom: 0;
+	}
+
+	strong {
+		min-width: 100px;
+		color: #34495e;
+	}
+
+	a {
+		word-break: break-all;
+	}
+</style>
+

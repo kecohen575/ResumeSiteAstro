@@ -1,0 +1,80 @@
+---
+interface Job {
+	title: string;
+	company: string;
+	location?: string;
+	startDate: string;
+	endDate: string;
+	responsibilities: string[];
+}
+
+interface Props {
+	jobs: Job[];
+}
+
+const { jobs } = Astro.props;
+---
+
+<section>
+	<h2>Work Experience</h2>
+	{jobs.map((job) => (
+		<article>
+			<header>
+				<div>
+					<h3>{job.title}</h3>
+					<p>{job.company}{job.location && ` - ${job.location}`}</p>
+				</div>
+				<time>{job.startDate} - {job.endDate}</time>
+			</header>
+			<ul>
+				{job.responsibilities.map((responsibility) => (
+					<li>{responsibility}</li>
+				))}
+			</ul>
+		</article>
+	))}
+</section>
+
+<style>
+	section {
+		margin-bottom: 2rem;
+	}
+
+	article {
+		margin-bottom: 1.5rem;
+	}
+
+	article header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 1rem;
+		margin-bottom: 0.5rem;
+		border-bottom: none;
+		padding-bottom: 0;
+	}
+
+	article p {
+		font-size: 1rem;
+		color: #7f8c8d;
+		font-weight: 500;
+		margin-bottom: 0;
+	}
+
+	time {
+		font-size: 0.9rem;
+		color: #95a5a6;
+		white-space: nowrap;
+		font-style: italic;
+	}
+
+	ul {
+		margin-top: 0.5rem;
+	}
+
+	li {
+		color: #555;
+		line-height: 1.6;
+	}
+</style>
+

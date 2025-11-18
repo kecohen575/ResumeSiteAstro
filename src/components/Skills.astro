@@ -1,0 +1,59 @@
+---
+interface SkillCategory {
+	category: string;
+	skills: string[];
+}
+
+interface Props {
+	skillCategories: SkillCategory[];
+}
+
+const { skillCategories } = Astro.props;
+---
+
+<section>
+	<h2>Skills</h2>
+	{skillCategories.map((category) => (
+		<article>
+			<h3>{category.category}</h3>
+			<p>
+				{category.skills.map((skill) => (
+					<span>{skill}</span>
+				))}
+			</p>
+		</article>
+	))}
+</section>
+
+<style>
+	section {
+		margin-bottom: 2rem;
+	}
+
+	article {
+		margin-bottom: 1.5rem;
+	}
+
+	article h3 {
+		font-size: 1.1rem;
+		margin-bottom: 0.75rem;
+		color: #34495e;
+	}
+
+	article p {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 0;
+	}
+
+	span {
+		background-color: #ecf0f1;
+		color: #2c3e50;
+		padding: 0.4rem 0.8rem;
+		border-radius: 4px;
+		font-size: 0.9rem;
+		border: 1px solid #bdc3c7;
+	}
+</style>
+
